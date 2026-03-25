@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú & Compras Abril</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --primary: #84a59d;
+            --text-main: #343a40;
+            --text-muted: #6c757d;
+            --accent: #f28482;
+            --border: #e9ecef;
+            --btn-hover: #f1f3f5;
+            --input-bg: #f8f9fa;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --primary: #a8dadc;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #ffb4a2;
+            --border: #333333;
+            --btn-hover: #2c2c2c;
+            --input-bg: #2a2a2a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+
+        button.icon-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        button.icon-btn:hover {
+            background: var(--btn-hover);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-size: 16px;
+            margin-bottom: 20px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            outline: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: var(--accent);
+            margin: 0;
+        }
+
+        button.clear-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 12px;
+            cursor: pointer;
+            padding: 5px;
+            text-decoration: underline;
+        }
+
+        .day-item {
+            margin-bottom: 15px;
+        }
+
+        .day-name {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .day-meal {
+            margin: 5px 0 0 0;
+            font-size: 15px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            gap: 10px;
+        }
+
+        .checklist-item:hover {
+            background-color: var(--btn-hover);
+        }
+
+        .check-group {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checked {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .price-input {
+            width: 70px;
+            padding: 6px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background-color: var(--input-bg);
+            color: var(--text-main);
+            text-align: right;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .price-input:focus {
+            border-color: var(--primary);
+        }
+
+        .total-container {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px dashed var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .section-note {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-top">
+        <button id="themeToggle" class="icon-btn">🌙 Modo Oscuro</button>
+    </div>
+
+    <h1>Plan de Almuerzos</h1>
+    <div class="subtitle">Presupuesto Abril: $150.000 CLP</div>
+
+    <select id="weekSelector">
+        <option value="1">Semana 1 (6 al 10 de Abril) + Despensa</option>
+        <option value="2">Semana 2 (13 al 17 de Abril)</option>
+        <option value="3">Semana 3 (20 al 24 de Abril)</option>
+        <option value="4">Semana 4 (27 de Abril al 1 de Mayo)</option>
+    </select>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Menú de la Semana</h2>
+        </div>
+        <div id="menuContainer"></div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Lista de Compras</h2>
+            <button class="clear-btn" onclick="clearData()">Limpiar datos</button>
+        </div>
+        <div id="shoppingNote" class="section-note"></div>
+        <div id="shoppingContainer"></div>
+        
+        <div class="total-container">
+            <span>Total Gastado:</span>
+            <span id="weeklyTotal">$0</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const data = {
+        1: {
+            note: "Comprar el fin de semana del 4-5 de abril. Incluye la despensa para todo el mes y los frescos de esta semana.",
+            menu: [
+                { day: "Lunes 6", meal: "Arroz pregraneado con pollo en cubitos y champiñones salteados." },
+                { day: "Martes 7", meal: "Fideos sin gluten con 2 vienesas picadas y salsa de tomate." },
+                { day: "Miércoles 8", meal: "Ensalada lista del súper." },
+                { day: "Jueves 9", meal: "Papas cocidas con 1 lata de atún y mayonesa." },
+                { day: "Viernes 10", meal: "Arroz con 1 hamburguesa La Crianza." }
+            ],
+            shopping: [
+                "Arroz pregraneado (1 kg)", "Fideos sin gluten (3 paquetes)", "Atún (6 latas)", 
+                "Salsa de tomate (4 a 5 sachets)", "Leches o jugos en cajita (pack 24)", 
+                "Barritas/galletas sin gluten (22 un.)", "Pollo en cubitos (1 bolsa/500g)", 
+                "Vienesas sin gluten (1 paquete)", "Hamburguesas La Crianza (1 caja)", 
+                "Ensalada lista (1 unidad)", "Champiñones (1 bandeja)", "Papas (1 malla/sueltas)"
+            ]
+        },
+        2: {
+            note: "Compra ligera solo para reponer frescos de esta semana.",
+            menu: [
+                { day: "Lunes 13", meal: "Fideos sin gluten con el pollo en cubitos sobrante y salsa." },
+                { day: "Martes 14", meal: "Papas salteadas con las 3 vienesas restantes." },
+                { day: "Miércoles 15", meal: "Ensalada lista del súper." },
+                { day: "Jueves 16", meal: "Arroz con 1 lata de atún." },
+                { day: "Viernes 17", meal: "Papas o arroz con 1 hamburguesa La Crianza y champiñones." }
+            ],
+            shopping: [
+                "Ensalada lista (1 unidad)", "Champiñones (1 bandeja)"
+            ]
+        },
+        3: {
+            note: "Reponer proteínas frescas y verduras para la semana.",
+            menu: [
+                { day: "Lunes 20", meal: "Fideos sin gluten con atún y salsa de tomate." },
+                { day: "Martes 21", meal: "Arroz pregraneado con pollo en cubitos." },
+                { day: "Miércoles 22", meal: "Ensalada lista del súper." },
+                { day: "Jueves 23", meal: "Papas doradas con 2 vienesas picadas." },
+                { day: "Viernes 24", meal: "Arroz con 1 hamburguesa La Crianza." }
+            ],
+            shopping: [
+                "Pollo en cubitos (1 bolsa/500g)", "Vienesas sin gluten (1 paquete)", 
+                "Ensalada lista (1 unidad)", "Champiñones (1 bandeja)"
+            ]
+        },
+        4: {
+            note: "Última compra del mes para terminar los frescos.",
+            menu: [
+                { day: "Lunes 27", meal: "Arroz con pollo en cubitos y champiñones." },
+                { day: "Martes 28", meal: "Fideos sin gluten con las 3 vienesas restantes y salsa." },
+                { day: "Miércoles 29", meal: "Ensalada lista del súper." },
+                { day: "Jueves 30", meal: "Papas con la última hamburguesa La Crianza." },
+                { day: "Viernes 1", meal: "Feriado: Atún con arroz o fideos (opcional si trabajas)." }
+            ],
+            shopping: [
+                "Ensalada lista (1 unidad)", "Champiñones (1 bandeja)"
+            ]
+        }
+    };
+
+    const weekSelector = document.getElementById('weekSelector');
+    const menuContainer = document.getElementById('menuContainer');
+    const shoppingContainer = document.getElementById('shoppingContainer');
+    const shoppingNote = document.getElementById('shoppingNote');
+    const themeToggle = document.getElementById('themeToggle');
+    const weeklyTotal = document.getElementById('weeklyTotal');
+
+    function initTheme() {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️ Modo Claro';
+        }
+    }
+
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        themeToggle.textContent = isDark ? '☀️ Modo Claro' : '🌙 Modo Oscuro';
+    });
+
+    function renderApp() {
+        const week = weekSelector.value;
+        const currentData = data[week];
+
+        menuContainer.innerHTML = currentData.menu.map(item => `
+            <div class="day-item">
+                <div class="day-name">${item.day}</div>
+                <p class="day-meal">${item.meal}</p>
+            </div>
+        `).join('');
+
+        shoppingNote.textContent = currentData.note;
+        
+        shoppingContainer.innerHTML = currentData.shopping.map((item, index) => {
+            const checkId = `check-${week}-${index}`;
+            const priceId = `price-${week}-${index}`;
+            const isChecked = localStorage.getItem(checkId) === 'true';
+            const savedPrice = localStorage.getItem(priceId) || '';
+
+            return `
+                <div class="checklist-item">
+                    <label class="check-group">
+                        <input type="checkbox" id="${checkId}" ${isChecked ? 'checked' : ''} onchange="toggleCheck('${checkId}', this)">
+                        <span id="text-${checkId}" class="${isChecked ? 'checked' : ''}">${item}</span>
+                    </label>
+                    <input type="number" id="${priceId}" class="price-input" placeholder="$0" value="${savedPrice}" oninput="updatePrice('${priceId}', this)" min="0">
+                </div>
+            `;
+        }).join('');
+
+        calculateTotal();
+    }
+
+    function toggleCheck(id, checkbox) {
+        localStorage.setItem(id, checkbox.checked);
+        const textElement = document.getElementById(`text-${id}`);
+        if (checkbox.checked) {
+            textElement.classList.add('checked');
+        } else {
+            textElement.classList.remove('checked');
+        }
+    }
+
+    function updatePrice(id, inputElement) {
+        const value = inputElement.value;
+        localStorage.setItem(id, value);
+        calculateTotal();
+    }
+
+    function calculateTotal() {
+        const week = weekSelector.value;
+        const currentData = data[week];
+        let total = 0;
+
+        currentData.shopping.forEach((_, index) => {
+            const priceId = `price-${week}-${index}`;
+            const savedPrice = parseInt(localStorage.getItem(priceId)) || 0;
+            total += savedPrice;
+        });
+
+        // Formatear a pesos chilenos
+        weeklyTotal.textContent = '$' + total.toLocaleString('es-CL');
+    }
+
+    function clearData() {
+        const week = weekSelector.value;
+        const currentData = data[week];
+        
+        if(confirm('¿Seguro que quieres borrar los checks y los precios de esta semana?')) {
+            currentData.shopping.forEach((_, index) => {
+                localStorage.removeItem(`check-${week}-${index}`);
+                localStorage.removeItem(`price-${week}-${index}`);
+            });
+            renderApp();
+        }
+    }
+
+    weekSelector.addEventListener('change', renderApp);
+    initTheme();
+    renderApp();
+</script>
+
+</body>
+</html>
